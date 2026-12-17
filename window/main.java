@@ -1,0 +1,23 @@
+package Arrays.window;
+
+
+import java.util.Arrays;
+
+public class main {
+    public static double[] extractWindow(double[] samples, int start, int end) {
+        if (start < 0 || start > end || start > samples.length) {
+            throw new IllegalArgumentException("Invalid range");
+        }
+
+        return Arrays.copyOfRange(samples, start, end);
+    }
+
+    public static void main(String[] args) {
+        double[] samples = {10.5, 20.5, 30.5};
+
+        double[] result = extractWindow(samples, 1, 5);
+
+        System.out.println(Arrays.toString(result));
+    }
+}
+
